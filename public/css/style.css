@@ -1,0 +1,145 @@
+/* public/css/style.css */
+
+/* 1. Cài đặt chung (Reset & Font) */
+:root {
+    --primary-color: #4a90e2;       /* Xanh dương hiện đại */
+    --secondary-color: #357abd;     /* Xanh đậm hơn khi hover */
+    --bg-color: #f5f7fa;            /* Màu nền xám xanh nhạt */
+    --text-color: #2c3e50;          /* Màu chữ đen xám */
+    --card-bg: #ffffff;             /* Nền trắng cho nội dung */
+    --danger-color: #e74c3c;        /* Màu đỏ cho lỗi */
+    --success-color: #2ecc71;       /* Màu xanh lá */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+/* 2. Khung bao quanh nội dung (Container) */
+.container {
+    background-color: var(--card-bg);
+    width: 100%;
+    max-width: 800px;
+    margin: 40px 20px;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05); /* Đổ bóng nhẹ */
+}
+
+/* 3. Typography (Tiêu đề) */
+h1 {
+    color: var(--primary-color);
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+    font-size: 28px;
+}
+
+h3 { color: #555; }
+
+/* 4. Link & Button (Nút bấm) */
+a {
+    text-decoration: none;
+}
+
+button, .btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s;
+    font-weight: 600;
+}
+
+button:hover, .btn:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-2px); /* Hiệu ứng nổi lên nhẹ */
+    box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+ul li {
+    background: #fff;
+    border: 1px solid #eee;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+}
+
+ul li::before {
+    content: "•";
+    color: var(--primary-color);
+    font-weight: bold;
+    display: inline-block;
+    width: 1em;
+    margin-left: -1em;
+    margin-right: 10px;
+}
+
+/* 5. Form Input */
+input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    box-sizing: border-box;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+input[type="text"]:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+/* 6. Trang trí Bàn Cờ Vua (Chessboard) */
+table.chessboard {
+    border-collapse: collapse;
+    margin: 20px auto; /* Căn giữa bàn cờ */
+    border: 5px solid #5d4037; /* Viền bàn cờ màu gỗ đậm */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+table.chessboard td {
+    width: 60px;
+    height: 60px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* Màu gỗ sáng */
+.white {
+    background-color: #f0d9b5;
+    color: #b58863;
+}
+
+/* Màu gỗ đậm */
+.black {
+    background-color: #b58863;
+    color: #f0d9b5;
+}
+
+/* 7. Trang báo lỗi 404 */
+.error-page h1 {
+    color: var(--danger-color);
+    border-bottom: none;
+}
