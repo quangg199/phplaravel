@@ -1,59 +1,56 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Bài tập thực hành Laravel Framework
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Đây là Source Code bài tập thực hành Laravel cơ bản (Routing, Blade View, Controller, Session) theo yêu cầu đề bài (Deadline 22/1/2026).
 
-## About Laravel
+## 🚀 Tính năng đã hoàn thành
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Dự án đã đáp ứng đầy đủ các yêu cầu trong đề bài:
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+1.  **Trang chủ (`/`)**: Giao diện Welcome.
+2.  **Quản lý sản phẩm (`/product`)**:
+    * Hiển thị danh sách sản phẩm mẫu (Fix cứng HTML).
+    * Hiển thị sản phẩm thêm mới (Sử dụng **Session** để lưu tạm).
+    * Nút "Thêm mới" dẫn đến Form nhập liệu.
+3.  **Thêm sản phẩm (`/product/add`)**: Form nhập tên sản phẩm, xử lý POST request.
+4.  **Chi tiết sản phẩm (`/product/{id}`)**:
+    * Nhận tham số ID kiểu chuỗi.
+    * Giá trị mặc định là `123`.
+5.  **Thông tin sinh viên (`/sinhvien`)**:
+    * Hiển thị thông tin người làm bài.
+    * Tham số tùy chọn trên URL.
+6.  **Bàn cờ vua (`/banco/{n}`)**:
+    * Sử dụng vòng lặp Blade lồng nhau.
+    * Logic tô màu ô trắng/đen dựa trên tọa độ chẵn lẻ.
+    * Responsive theo kích thước `n`.
+7.  **Xử lý lỗi**: Trang 404 tùy chỉnh (`error.404`) khi nhập sai Route.
+8.  **Giao diện**:
+    * Sử dụng Blade Layout (Master Layout) để đồng bộ giao diện.
+    * CSS tùy chỉnh (Clean & Modern UI).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## 🛠️ Yêu cầu hệ thống
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+* PHP >= 8.1
+* Composer
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-## Laravel Sponsors
+## ⚙️ Hướng dẫn cài đặt & Chạy dự án
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Vì file `.env` không được đẩy lên GitHub (theo nguyên tắc bảo mật), thầy/cô vui lòng thực hiện lần lượt các bước sau trong Terminal (CMD/Git Bash) để chạy dự án:
 
-### Premium Partners
+### Bước 1: Clone dự án và cài đặt thư viện
+Tải source code và cài đặt các gói phụ thuộc (Vendor):
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+```bash
+git clone [https://github.com/LINK-CUA-BAN/phplaravel.git](https://github.com/LINK-CUA-BAN/phplaravel.git)
+cd phplaravel
+composer install
+Bước 2: Cấu hình môi trường (Quan trọng)
+Tạo file .env từ file mẫu và sinh khóa bảo mật (Application Key):
+cp.env.example .env
+php artisan key:generate
+Bước 3: Khởi chạy Server
+php artisan serve
 
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
