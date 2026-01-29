@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 
 
+
 // 1. "/" : Trả về view home
 Route::get('/', function () {
     return view('home');
@@ -86,3 +87,31 @@ Route::prefix('product')->group(function () {
 Route::get('/signin', [AuthController::class, 'signIn'])->name('auth.signin');
 Route::post('/signin', [AuthController::class, 'checkSignIn'])->name('auth.check');
 Route::get('/logout', [AuthController::class, 'logout'])->name('auth.logout');
+
+
+
+
+// --- COMMIT 2: MIDDLEWARE CHECK TUỔI ---
+
+// 1. Route hiển thị form nhập tuổi
+Route::get('/nhap-tuoi', function () {
+    return view('auth.input_age');
+})->name('age.input');
+
+// 2. Route xử lý lưu tuổi vào Session
+Route::post('/nhap-tuoi', function (Request $request) {
+    // Lấy tuổi từ form
+    $age = $request->input('age');
+    
+    // Lưu vào Session
+    session(['age' => $age]);
+    
+    // Chuyển hướng đến trang Admin để test middleware ngay
+    return redirect()->route('admin.page');
+})->name('age.store');
+
+// 3. Route ADMIN (Được bảo vệ bởi Middleware 'check.age')
+Route::get('/admin', function () {
+    $age = session('age');
+    return view('admin_dashboard', ['age' => $age]); // Bạn có thể return chữ cũng được, nhưng view đẹp hơn
+})->middleware('check.age')->name('admin.page');
