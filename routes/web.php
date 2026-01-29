@@ -1,5 +1,5 @@
 <?php
-
+use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 
@@ -55,7 +55,7 @@ Route::prefix('product')->group(function () {
         $products = session()->get('products', []); 
         return view('product.index', ['products' => $products]);
     })->name('product.index');
-
+    
     // 2. Route hiển thị form thêm mới (Giữ nguyên)
     Route::get('/add', function () {
         return view('product.add');
@@ -81,3 +81,8 @@ Route::prefix('product')->group(function () {
 
     // ... Route {id} cũ giữ nguyên ...
 });
+
+// COMMIT 1: Route Đăng ký
+Route::get('/signin', [AuthController::class, 'signIn'])->name('auth.signin');
+Route::post('/signin', [AuthController::class, 'checkSignIn'])->name('auth.check');
+Route::get('/logout', [AuthController::class, 'logout'])->name('auth.logout');

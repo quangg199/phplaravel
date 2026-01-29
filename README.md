@@ -49,7 +49,7 @@ cd phplaravel
 composer install
 Bước 2: Cấu hình môi trường (Quan trọng)
 Tạo file .env từ file mẫu và sinh khóa bảo mật (Application Key):
-cp.env.example .env
+cp .env.example .env
 php artisan key:generate
 Bước 3: Khởi chạy Server
 php artisan serve
